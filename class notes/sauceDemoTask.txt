@@ -1,0 +1,30 @@
+SauceDemo – Swag Labs: 3 Test Scenarios with Steps
+Scenario 1: Verify that user can add a product to the cart.
+Test Steps:
+1. Launch SauceDemo application and login with valid credentials.
+2. Select Sauce Labs Backpack from the Products page.
+3. Click on the Add to Cart button.
+4. Navigate to Shopping Cart and verify that the product is displayed.
+Expected Result: Product should be added successfully to the shopping cart.
+
+Scenario 2: Verify that user can navigate to the shopping cart and remove a product.
+Test Steps:
+1. Launch SauceDemo application and login with valid credentials.
+2. Add Sauce Labs Backpack to the shopping cart.
+3. Navigate to Shopping Cart and click on the Remove button.
+4. Verify that the product is removed successfully from the cart.
+Expected Result: Product should be removed successfully from the shopping cart.
+
+Scenario 3: Verify that user can sort the products by Name (A to Z).
+Test Steps:
+1. Launch SauceDemo application and login with valid credentials.
+2. Navigate to the Products page.
+3. Select Name (A to Z) from the sorting dropdown.
+4. Verify that products are displayed in alphabetical order.
+Expected Result: Products should be sorted alphabetically from A to Z
+
+Scenario 4: Checkout Test
+1. Login to SauceDemo using credentials from Properties file.
+2. Add Sauce Labs Backpack to cart and click Checkout.
+3. Fetch First Name, Last Name and Postal Code from Excel.
+4. Enter customer details, click Continue and verify checkout information.

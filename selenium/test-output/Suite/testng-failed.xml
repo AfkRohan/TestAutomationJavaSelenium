@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="2" parallel="tests" name="Failed suite [Suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="2" parallel="methods" name="test2(failed)">
+    <parameter name="BROWSER" value="firefox"/>
+    <classes>
+      <class name="selenium.TestAddEmployee">
+        <methods>
+          <include name="BeforeSuite"/>
+          <include name="AfterSuite"/>
+          <include name="AddEmployee"/>
+          <include name="AfterMethod"/>
+          <include name="ASAction"/>
+          <include name="BeforeMethod"/>
+          <include name="BSConfig"/>
+        </methods>
+      </class> <!-- selenium.TestAddEmployee -->
+    </classes>
+  </test> <!-- test2(failed) -->
+</suite> <!-- Failed suite [Suite] -->

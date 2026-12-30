@@ -1,0 +1,95 @@
+Group Execution in Selenium and TestNG:
+
+In order to perform group execution we have to follow some steps:
+1) If you want to execute the testcases in the group execution we need to create one xml/suite file.
+2) each and every testcase should contain group name the group name is specified at @Test level.
+@Test(groups="smoke")
+@Test(groups="regression")
+3) In the base class all the configuration annotations should give group name if you want to participate all the configuration annotations in the corresponding group execution.
+
+Regional Regression Testing:
+Regional Regression Testing is nothing but executing only the impacted testcases with the help of suite/xml file.
+
+Module A    Create Employee           ------------ Smoke 
+	    Add Employee              ------------ Regression
+	    Search Employee           ------------ Regression
+
+Module B    Create Profile           ------------ Regression 
+	    Add Profile              ------------ Regression
+	    Search Profile           ------------ Smoke
+
+After 3 months developers made changes in search employee and search profile features.
+We can perform regional regression testing by performing the following changes to the xml file:
+<suite name="TestSuite">
+  <test thread-count="5" name="Learning">
+    <classes>
+      <class name="testNGpractice.pkg1.ProgramTest1">
+      <methods>
+        <include name="demoTest1"></include>
+      </methods>
+      </class>
+      <class name="testNGpractice.pkg2.ProgramTest1"/>
+      <methods>
+        <include name="demoTest3"></include>
+      </methods>
+    </classes>
+  </test> <!-- Learning -->
+</suite>
+
+PARALLEL EXECUTION
+Parallel execution is one of the testing techniques in which multiple testcases are executed simultaneously through thread runners/test runner instead of executing testcases sequentially.
+
+Advantage:
+Parallel Execution helps reduce overall execution time of test scripts.
+
+In parallel execution we have 2 types:
+1) Distributed parallel execution.
+2) Cross browser testing.
+
+1) Distributed Parallel Execution.
+Distributed parallel execution is one of the testing techniques  in which the testcases are distributed across multiple thread runners and executed simultaneously in order to reduce overall execution time.
+For example: We have 2 modules each having 5 testcases and we want execute them normally using batch execution than it takes 10 minutes of time. However, we can divide 2 modules in 2 threads which will execute testcases belonging to each module parallely, thereby reducing execution time.
+
+Steps for parallel execution:
+1) In order to achieve distributed parallel execution we need to create 1 xml file and configure that suite file for parallel execution using parallel = "tests" / "methods"
+2) create multiple test runners based on number of modules we want to execute.
+3) We have to assign the unique name to the test runner in order to identify uniquely.
+4) Set the thread count according to the number of test runners that we want to execute simultaneously.
+
+ASSERTIONS
+Assertion is a feature of testNG which helps us validate the test script and verify the test scenario. As per the rule of automation, assertion statements should only be used for testcase condition checking. Normal If else statement, cannot fail a testcase and thus, we have to use assertions.
+
+Assertion have two 2 types :
+1) Hard Assert: 
+Methods are static. Class name to access these methods is Assert.
+Methods: assertEquals(), assertNotEquals(), assertTrue(), assertFalse(), assertNull(), assertNotNull()
+Syntax: Assert.assertEquals(ExpectedResult, ActualResult)
+Execution:    
+@Test 
+public void demo(){
+Reporter.log("Step1", true);
+Reporter.log("Step2", true);
+Assert.assertEquals(expected_result, actual_result);
+Reporter.log("Step3", true);
+}
+If the assertion is true step3 will be executed else the method execution will stop before step3 and next testcase will start being executed. In html report, exception will be thrown for a failure of the test-case with status changing to failed. 
+Useage: Good for critical feature testing like: Login, Register, Add to cart, etc.
+2) Soft Assert:
+Methods are non-static. Class name to access these methods is SoftAssert.
+Methods: assertEquals(), assertNotEquals(), assertTrue(), assertFalse(), assertNull(), assertNotNull(), assertAll()
+Syntax: 
+SoftAssert soft =  new SoftAssert();
+soft.assertEquals(ExpectedResult, ActualResult);
+soft.assertAll();
+Execution:    
+@Test 
+public void demo(){
+Reporter.log("Step1", true);
+Reporter.log("Step2", true);
+SoftAssert soft = new SoftAssert();
+soft.assertEquals(expected_result, actual_result);
+Reporter.log("Step3", true);
+soft.assertAll();
+}
+Step3 will be executed  whether the assertion is true or false. In html report, the test-case with status changing to failed for a failed testcase with an exception. 
+Useage: Good for minor feature testing like: Changing item quantity, changing app theme, PDP description checking, etc.
