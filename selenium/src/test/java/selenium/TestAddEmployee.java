@@ -17,7 +17,6 @@ public class TestAddEmployee extends BaseClass {
 
 	@Test
 	public void AddEmployee() {
-		// TODO Auto-generated method stub
 		
 		driver.get("https://opensource-demo.orangehrmlive.com/");
 		

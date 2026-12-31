@@ -9,7 +9,6 @@ public class SoftzAssert {
 
 	@Test
 	public void mainTest() {
-		// TODO Auto-generated method stub
 
 		String expected_result = "Result";
 		String actual_result = "Result";
