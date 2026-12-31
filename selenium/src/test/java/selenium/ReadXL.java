@@ -12,7 +12,6 @@ import org.apache.poi.ss.usermodel.WorkbookFactory;
 public class ReadXL {
 
 	public static void main(String[] args) throws IOException {
-		// TODO Auto-generated method stub
 		FileInputStream fis = new FileInputStream("C:\\Users\\r_o_h\\OneDrive\\Desktop\\Qspiders\\advanced selenium\\selenium\\src\\test\\resources\\MT.xlsx");
 		
 		Workbook wb = WorkbookFactory.create(fis);
